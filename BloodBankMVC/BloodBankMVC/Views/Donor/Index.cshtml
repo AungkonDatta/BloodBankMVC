@@ -1,0 +1,34 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<a class="btn btn-primary" href="/donor/create">Add Donor</a>
+<a class="btn btn-primary" href="/donor/filterbybloodgroup">Filter</a>
+<a class="btn btn-primary" href="/donor/sortedbylastdonation">Sort</a>
+<a class="btn btn-primary" href="/donor/donationcounts">Donation Counts</a>
+<a class="btn btn-primary" href="/donor/totalvolume">Total Volume</a>
+
+@if (Model.Count != 0)
+{
+    <table class="table table-bordered">
+        <tr><th>Id</th><th>Name</th><th>Blood Group</th><th>Contact</th><th>City</th><th>Last Donation Date</th><th></th></tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DonorId</td>
+                <td>@item.FullName</td>
+                <td>@item.BloodGroup</td>
+                <td>@item.ContactNo</td>
+                <td>@item.City</td>
+                <td>@item.LastDonationDate?.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a class="btn btn-primary" href="/donor/details/@item.DonorId">Details</a>
+                    <a class="btn btn-success" href="/donor/edit/@item.DonorId">Edit</a>
+                    <a class="btn btn-danger" href="/donor/delete/@item.DonorId">Delete</a>
+                </td>
+            </tr>
+        }
+    </table>
+}

@@ -1,0 +1,13 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<table class="table table-bordered">
+    <tr><th>Name</th><th>Blood Group</th><th>Last Donation</th></tr>
+    @foreach (var item in Model)
+    {
+        <tr><td>@item.FullName</td><td>@item.BloodGroup</td><td>@item.LastDonationDate?.ToString("yyyy-MM-dd")</td></tr>
+    }
+</table>

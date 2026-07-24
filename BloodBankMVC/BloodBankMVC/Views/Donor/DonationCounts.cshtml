@@ -1,0 +1,13 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<table class="table table-bordered">
+    <tr><th>Donor Id</th><th>Name</th><th>Total Donations</th></tr>
+    @foreach (var item in Model)
+    {
+        <tr><td>@item.DonorId</td><td>@item.FullName</td><td>@item.TotalDonations</td></tr>
+    }
+</table>

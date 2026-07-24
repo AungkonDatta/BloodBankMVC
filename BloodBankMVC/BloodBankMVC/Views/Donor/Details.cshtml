@@ -1,0 +1,14 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<h2>Donor Details</h2>
+<h3>Id: @Model.DonorId</h3>
+<h3>Name: @Model.FullName</h3>
+<h3>Blood Group: @Model.BloodGroup</h3>
+<h3>Contact: @Model.ContactNo</h3>
+<h3>City: @Model.City</h3>
+<h3>Last Donation Date: @Model.LastDonationDate?.ToString("yyyy-MM-dd")</h3>
+<a class="btn btn-secondary" href="/donor/index">Back</a>

@@ -1,0 +1,26 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<form method="get">
+    <select name="bloodGroup">
+        <option value="">--Select--</option>
+        @foreach (var g in ViewBag.Groups)
+        {
+            <option value="@g" selected="@(g == ViewBag.Selected)">@g</option>
+        }
+    </select>
+    <input type="submit" value="Filter" class="btn btn-primary" />
+</form>
+@if (Model.Count != 0)
+{
+    <table class="table table-bordered">
+        <tr><th>Name</th><th>Blood Group</th><th>City</th></tr>
+        @foreach (var item in Model)
+        {
+            <tr><td>@item.FullName</td><td>@item.BloodGroup</td><td>@item.City</td></tr>
+        }
+    </table>
+}
